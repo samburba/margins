@@ -1,0 +1,38 @@
+{{- /*
+  margins shortcode for Hugo. See hugo/README.md for full usage.
+  Params: mode (view|edit, default view), src (resource name or absolute path),
+  theme (light|dark), height (any CSS length). Inner content = inline JSON.
+  Install: copy dist/margins.js and .css into static/margins/.
+*/ -}}
+
+{{- $mode := .Get "mode" | default "view" -}}
+{{- $theme := .Get "theme" -}}
+{{- $height := .Get "height" -}}
+{{- $style := "" -}}
+{{- with $height }}{{ $style = printf "--cr-panel-h:%s" . }}{{ end -}}
+
+{{- /* Load the library assets once per page, no matter how many readings it has. */ -}}
+{{- if not (.Page.Scratch.Get "crAssetsLoaded") -}}
+  {{- .Page.Scratch.Set "crAssetsLoaded" true -}}
+  <link rel="stylesheet" href="{{ "margins/margins.css" | relURL }}">
+  <script defer src="{{ "margins/margins.js" | relURL }}"></script>
+{{- end -}}
+
+{{- $attrs := printf ` data-mode="%s"` $mode -}}
+{{- with $theme }}{{ $attrs = printf `%s data-theme="%s"` $attrs . }}{{ end -}}
+{{- with $style }}{{ $attrs = printf `%s style="%s"` $attrs . }}{{ end -}}
+
+{{- $inner := trim .Inner "\n\r\t " -}}
+{{- if $inner -}}
+  {{- /* Build the whole element as one string so Go's html/template doesn't apply
+         <script>-context (JS) escaping to the JSON. Guard a stray </script> too. */ -}}
+  {{- $safe := replaceRE "(?i)</script" "<\\/script" $inner -}}
+  {{- printf `<div data-margins%s><script type="application/json">%s</script></div>` $attrs $safe | safeHTML -}}
+{{- else -}}
+  {{- $src := .Get "src" -}}
+  {{- $url := $src -}}
+  {{- if and $src (not (hasPrefix $src "/")) (not (hasPrefix $src "http")) -}}
+    {{- with .Page.Resources.GetMatch $src }}{{ $url = .RelPermalink }}{{ end -}}
+  {{- end -}}
+  {{- printf `<div data-margins%s data-src="%s"></div>` $attrs $url | safeHTML -}}
+{{- end -}}

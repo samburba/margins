@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>margins — editor (edit mode)</title>
+  <link rel="stylesheet" href="../dist/margins.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #23201b; }
+    h1 { font-weight: 600; }
+    p.lede { color: #6b675c; }
+    .controls { margin-bottom: 1rem; display: flex; gap: 0.5rem; }
+    button.demo { padding: 0.35rem 0.7rem; border: 1px solid #d8d4ca; background: #fff; border-radius: 5px; cursor: pointer; }
+    a { color: #2b6cb0; }
+  </style>
+</head>
+<body>
+  <h1>margins editor</h1>
+  <p class="lede">Select text on the left, pick highlight / underline / strike + a colour, then write your note. A line connects each note to its span. Scroll either panel — the lines track. <a href="published.html">See a finished one →</a></p>
+
+  <div class="controls">
+    <button class="demo" id="load-sample">Load sample annotations</button>
+    <button class="demo" id="clear">Clear &amp; start blank</button>
+  </div>
+
+  <div id="app"></div>
+
+  <script src="../dist/margins.js"></script>
+  <script>
+    let inst;
+    async function loadText() {
+      const res = await fetch('hope.json');
+      return res.json();
+    }
+    async function mountBlank() {
+      const data = await loadText();
+      inst = CloseReading.mount(document.getElementById('app'), {
+        mode: 'edit',
+        data: { title: data.title, text: data.text, annotations: [] },
+      });
+    }
+    async function mountSample() {
+      const data = await loadText();
+      inst = CloseReading.mount(document.getElementById('app'), { mode: 'edit', data });
+    }
+    document.getElementById('load-sample').addEventListener('click', mountSample);
+    document.getElementById('clear').addEventListener('click', mountBlank);
+    mountBlank();
+  </script>
+</body>
+</html>

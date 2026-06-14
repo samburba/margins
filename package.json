@@ -1,0 +1,74 @@
+{
+  "name": "margins",
+  "version": "0.2.0",
+  "description": "A portable, dependency-free two-panel library for close readings: text on the left, notes on the right, with highlights and connecting lines between them.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sam Burba <sam@burba.email>",
+  "homepage": "https://github.com/samburba/margins#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samburba/margins.git"
+  },
+  "bugs": {
+    "url": "https://github.com/samburba/margins/issues"
+  },
+  "keywords": [
+    "annotation",
+    "margins",
+    "marginalia",
+    "highlight",
+    "notes",
+    "lyrics",
+    "literature",
+    "hugo"
+  ],
+  "main": "./lib/index.js",
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "unpkg": "./dist/margins.js",
+  "jsdelivr": "./dist/margins.js",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "script": "./dist/margins.js",
+      "default": "./lib/index.js"
+    },
+    "./style.css": "./dist/margins.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "**/*.css",
+    "./lib/index.js",
+    "./dist/*.js"
+  ],
+  "files": [
+    "src",
+    "lib",
+    "dist",
+    "hugo/layouts",
+    "hugo/README.md",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:types": "tsc",
+    "build:bundle": "node build.mjs",
+    "build": "tsc && node build.mjs",
+    "pretest": "tsc",
+    "test": "node test/anchor.test.js",
+    "test:e2e": "playwright test",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "esbuild": "^0.21.0",
+    "typescript": "^5.9.3"
+  }
+}

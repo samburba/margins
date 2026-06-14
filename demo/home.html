@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>margins — write about writing</title>
+  <link rel="stylesheet" href="dist/margins.css" />
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 1080px; margin: 0 auto;
+      padding: 3rem 1.25rem 5rem; color: #23201b; line-height: 1.6; }
+    h1 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .5rem; }
+    .tag { color: #6b675c; font-size: 1.15rem; margin: 0 0 2rem; }
+    .cta { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1.5rem 0 2.5rem; }
+    .cta a { text-decoration: none; padding: .6rem 1rem; border-radius: 8px; font-weight: 600; }
+    .cta a.primary { background: #23201b; color: #fff; }
+    .cta a.ghost { border: 1px solid #d8d4ca; color: inherit; }
+    .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+    .feat div { border: 1px solid #e3e0d8; border-radius: 10px; padding: 1rem 1.1rem; }
+    .feat h3 { margin: 0 0 .35rem; font-size: 1rem; }
+    .feat p { margin: 0; color: #6b675c; font-size: .92rem; }
+    code { font-family: ui-monospace, Menlo, monospace; background: rgba(0,0,0,.06); padding: 0 4px; border-radius: 4px; }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e9e5db; background: #161513; }
+      .tag, .feat p { color: #a39d8e; }
+      .cta a.primary { background: #e9e5db; color: #161513; }
+      .feat div { border-color: #2a2823; }
+      code { background: rgba(255,255,255,.1); }
+    }
+  </style>
+</head>
+<body>
+  <h1>margins</h1>
+  <p class="tag">A portable, dependency-free library for writing <em>about</em> writing — text on the left, your notes on the right, with connecting lines between them.</p>
+
+  <div class="cta">
+    <a class="primary" href="demo/index.html">Try the editor →</a>
+    <a class="ghost" href="demo/published.html">See a finished reading</a>
+    <a class="ghost" href="https://github.com/samburba/margins">GitHub</a>
+  </div>
+
+  <!-- Live, auto-initialized example. -->
+  <div data-margins data-mode="view" data-src="demo/hope.json"></div>
+
+  <div class="feat">
+    <div><h3>Highlight &amp; connect</h3><p>Highlight, underline, or strike a span; a curved line ties it to your note.</p></div>
+    <div><h3>Edit &amp; publish</h3><p>Author in-browser, export JSON, drop it anywhere read-only.</p></div>
+    <div><h3>Theme it</h3><p>Light/dark, fonts, colours, and measure via CSS tokens.</p></div>
+    <div><h3>Self-healing</h3><p>Annotations re-anchor themselves when you revise the source.</p></div>
+    <div><h3>Accessible</h3><p>Keyboard-focusable, ARIA-paired marks and notes.</p></div>
+    <div><h3>Hugo-ready</h3><p>A shortcode embeds readings in posts: <code>{{&lt; margins &gt;}}</code>.</p></div>
+  </div>
+
+  <script src="dist/margins.js"></script>
+</body>
+</html>

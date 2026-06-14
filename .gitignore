@@ -1,0 +1,17 @@
+node_modules/
+# TypeScript build output (npm-only; generated on prepublish)
+lib/
+# Hugo build output
+hugo/example-site/public/
+hugo/example-site/resources/
+.hugo_build.lock
+# OS / editor
+.DS_Store
+*.log
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+.cache/
+# Scratch
+_*.mjs

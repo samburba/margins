@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>margins — published (view mode)</title>
+  <link rel="stylesheet" href="../dist/margins.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #23201b; }
+    h1 { font-weight: 600; }
+    p.lede { color: #6b675c; }
+    a { color: #2b6cb0; }
+  </style>
+</head>
+<body>
+  <h1>Published close reading</h1>
+  <p class="lede">Read-only view, rendered from <code>hope.json</code>. Hover a note or a highlight to spotlight the pair; click one to scroll to its partner. <a href="index.html">Open the editor →</a></p>
+
+  <p><button id="theme" style="padding:.35rem .7rem;border:1px solid #ccc;border-radius:5px;cursor:pointer;background:#fff;">Toggle dark mode</button></p>
+
+  <!-- Declarative auto-init: no JS needed. -->
+  <div id="cr" data-margins data-mode="view" data-src="hope.json"></div>
+
+  <script src="../dist/margins.js"></script>
+  <script>
+    // Cycle the widget between forced light / dark to show the theme tokens.
+    document.getElementById('theme').addEventListener('click', () => {
+      const w = document.getElementById('cr');
+      const dark = w.classList.toggle('cr-theme-dark');
+      w.classList.toggle('cr-theme-light', !dark);
+    });
+  </script>
+</body>
+</html>

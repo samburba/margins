@@ -1,0 +1,9 @@
+baseURL = "http://localhost:1313/"
+languageCode = "en-us"
+title = "margins — example site"
+
+# The two-panel reading wants width; disable feeds/taxonomies we don't need.
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+
+[markup.goldmark.renderer]
+  unsafe = false   # the shortcode emits its own markup; no raw HTML in content needed
